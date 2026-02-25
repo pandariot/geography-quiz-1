@@ -4,7 +4,7 @@
 .pq *{margin:0;padding:0;box-sizing:border-box}
 .pq{font-family:'Outfit',-apple-system,BlinkMacSystemFont,sans-serif;max-width:720px;margin:0 auto;-webkit-user-select:none;user-select:none}
 .pq-card{background:#fff;border-radius:20px;overflow:hidden;border:2px solid #f0f0f0}
-.pq-head{padding:28px 28px 20px;text-align:center}
+.pq-head{padding:20px 28px 14px;text-align:center}
 .pq-kicker{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#ee3322;background:#fff0ee;padding:4px 14px;border-radius:50px;margin-bottom:12px}
 .pq-title{font-size:30px;font-weight:900;color:#222;line-height:1.15;margin-bottom:6px}
 .pq-sub{font-size:15px;color:#777;font-weight:500}
@@ -12,11 +12,11 @@
 .pq-round{font-size:14px;font-weight:700;color:#999}
 .pq-score-bar{font-size:14px;font-weight:700;color:#999}
 .pq-score-num{color:#222;font-weight:800}
-.pq-city-prompt{text-align:center;padding:22px 28px 8px}
+.pq-city-prompt{text-align:center;padding:14px 28px 4px}
 .pq-city-label{font-size:13px;color:#ee3322;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;margin-bottom:6px}
 .pq-city-name{font-size:32px;color:#222;font-weight:900}
 .pq-city-hint{font-size:13px;color:#aaa;margin-top:6px;min-height:18px;font-weight:500}
-.pq-map-wrap{padding:8px 16px 16px}
+.pq-map-wrap{padding:4px 16px 10px}
 .pq-svg{display:block;width:100%;height:auto;cursor:crosshair;background:#f0efe8}
 .pq-svg .pq-land{fill:#fff;stroke:#999;stroke-width:1.5}
 .pq-svg .pq-borders{fill:none;stroke:#bbb;stroke-width:1}
@@ -25,19 +25,19 @@
 .pq-svg .pq-line{stroke:#ee3322;stroke-width:2;stroke-dasharray:5 4;opacity:0.5}
 .pq-svg .pq-answer-label{font-family:'Outfit',sans-serif;font-size:10px;font-weight:800;fill:#22bb66}
 .pq-svg .pq-dist-label{font-family:'Outfit',sans-serif;font-size:9px;font-weight:700;fill:#ee3322}
-.pq-feedback{text-align:center;padding:0 28px 6px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pq-feedback{text-align:center;padding:0 28px 2px;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .pq-fb-miles{font-size:28px;color:#222;font-weight:900}
 .pq-fb-miles span{font-size:14px;color:#999;font-weight:600}
 .pq-fb-pts{font-size:15px;font-weight:700;margin-top:2px}
 .pq-fb-great{color:#22bb66}
 .pq-fb-ok{color:#ee8822}
 .pq-fb-far{color:#ee3322}
-.pq-controls{padding:0 28px 28px;text-align:center}
+.pq-controls{padding:0 28px 20px;text-align:center}
 .pq-btn{font-family:'Outfit',sans-serif;font-size:16px;font-weight:800;border:none;border-radius:50px;padding:14px 44px;cursor:pointer;transition:all 0.15s;text-transform:uppercase;letter-spacing:0.5px}
 .pq-btn:active{transform:scale(0.96)}
 .pq-btn-primary{background:#ee3322;color:#fff}
 .pq-btn-primary:hover{background:#dd2211;transform:translateY(-1px);box-shadow:0 4px 12px rgba(238,51,34,0.3)}
-.pq-dots{display:flex;justify-content:center;gap:6px;padding:0 28px 10px}
+.pq-dots{display:flex;justify-content:center;gap:6px;padding:0 28px 6px}
 .pq-dot{width:10px;height:10px;border-radius:50%;background:#eee;transition:all 0.2s}
 .pq-dot-done{background:#22bb66}
 .pq-dot-cur{background:#ee3322;transform:scale(1.35);box-shadow:0 0 0 3px rgba(238,51,34,0.2)}
@@ -58,10 +58,8 @@
 .pq-share-btns{display:flex;gap:10px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
 .pq-share-btn{font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;border:none;border-radius:50px;padding:10px 24px;cursor:pointer;transition:all 0.15s}
 .pq-share-btn:active{transform:scale(0.96)}
-.pq-share-btn-copy{background:#f5f5f5;color:#222;border:2px solid #eee}
-.pq-share-btn-copy:hover{background:#eee}
-.pq-share-btn-x{background:#222;color:#fff}
-.pq-share-btn-x:hover{background:#000}
+.pq-share-btn-share{background:#ee3322;color:#fff}
+.pq-share-btn-share:hover{background:#dd2211}
 .pq-copied{font-size:12px;color:#22bb66;font-weight:700;margin-top:4px;min-height:18px}
 .pq-breakdown-toggle{font-family:'Outfit',sans-serif;font-size:13px;font-weight:700;color:#aaa;background:none;border:none;cursor:pointer;padding:8px 0}
 .pq-breakdown-toggle:hover{color:#222}
@@ -109,22 +107,19 @@ s+='<circle class="pq-guess-dot" cx="'+guessX+'" cy="'+guessY+'" r="6"/>';}
 return s+'</svg>';}
 function dots(){var s='<div class="pq-dots">';for(var i=0;i<ROUNDS;i++){var cl="pq-dot";if(i<roundNum)cl+=" pq-dot-done";else if(i===roundNum&&phase==="playing")cl+=" pq-dot-cur";s+='<div class="'+cl+'"></div>'}return s+'</div>'}
 function render(){
-var h='<div class="pq-head"><div class="pq-kicker">Geography Quiz</div><div class="pq-title">How Well Do You Know the U.S.?</div>';
-if(phase==="intro")h+='<div class="pq-sub">10 cities. 10,000 points. How close can you get?</div>';
-h+='</div>';
+var h='';
+if(phase==="intro"||phase==="results"){h+='<div class="pq-head"><div class="pq-kicker">Geography Quiz</div><div class="pq-title">How Well Do You Know the U.S.?</div>';if(phase==="intro")h+='<div class="pq-sub">10 cities. 10,000 points. How close can you get?</div>';h+='</div>'}
 if(phase==="intro"){h+='<div class="pq-intro"><p class="pq-intro-desc">We give you a city name. You click the map where you think it is. The closer your guess, the more points you earn.</p><button class="pq-btn pq-btn-primary" id="pq-go">PLAY NOW</button></div>';root.innerHTML=h;document.getElementById("pq-go").addEventListener("click",startGame);return}
 if(phase==="results"){var t=tier(totalScore);h+='<div class="pq-results"><div class="pq-share-card"><div class="pq-sc-kicker">Geography Quiz</div><div class="pq-sc-title">How Well Do You Know the U.S.?</div><div class="pq-sc-score">'+fmtN(totalScore)+'</div><div class="pq-sc-of">out of '+fmtN(MAX_PTS*ROUNDS)+'</div><div class="pq-sc-tier">'+t.l+'</div><div class="pq-sc-dots">';
 for(var i=0;i<results.length;i++)h+='<div class="pq-sc-dot '+dotC(results[i].pts)+'"></div>';
 h+='</div><div class="pq-sc-brand">buzzfeed.com</div></div>';
-h+='<div class="pq-share-btns"><button class="pq-share-btn pq-share-btn-copy" id="pq-copy">Copy Score</button><button class="pq-share-btn pq-share-btn-x" id="pq-tw">Post to X</button></div><div class="pq-copied" id="pq-copied"></div>';
+h+='<div style="height:8px"></div>';
 h+='<button class="pq-breakdown-toggle" id="pq-bd">Show round breakdown</button>';
 if(showBD){h+='<div class="pq-round-list">';for(var i=0;i<results.length;i++){var r=results[i];h+='<div class="pq-round-row"><span class="pq-round-city">'+r.city+'</span><span class="pq-round-mi">'+r.miles+' mi</span><span class="pq-round-pts '+fbC(r.pts)+'">+'+r.pts+'</span></div>'}h+='</div>'}
 h+='<div style="margin-top:20px"><button class="pq-btn pq-btn-primary" id="pq-again">PLAY AGAIN</button></div></div>';
 root.innerHTML=h;
 document.getElementById("pq-again").addEventListener("click",startGame);
 document.getElementById("pq-bd").addEventListener("click",function(){showBD=!showBD;render()});
-document.getElementById("pq-copy").addEventListener("click",function(){var txt=shareTxt();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){var el=document.getElementById("pq-copied");if(el)el.textContent="Copied!";setTimeout(function(){var el=document.getElementById("pq-copied");if(el)el.textContent=""},2000)})}else{var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");var el=document.getElementById("pq-copied");if(el)el.textContent="Copied!"}catch(e){}document.body.removeChild(ta)}});
-document.getElementById("pq-tw").addEventListener("click",function(){var txt=shareTxt();var url=window.location.href;window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(url),"_blank","width=550,height=420")});
 return}
 var c=roundCities[roundNum];
 h+='<div class="pq-bar"><div class="pq-round">Round '+(roundNum+1)+' / '+ROUNDS+'</div><div class="pq-score-bar">Score: <span class="pq-score-num">'+fmtN(totalScore)+'</span></div></div>';
@@ -138,7 +133,7 @@ if(phase==="feedback"){h+='<button class="pq-btn pq-btn-primary" id="pq-next">'+
 h+='</div>';
 root.innerHTML=h;
 if(phase==="playing"){var map=document.getElementById("pq-map");if(map)map.addEventListener("click",onMapClick)}
-if(phase==="feedback"){var btn=document.getElementById("pq-next");if(btn)btn.addEventListener("click",nextRound)}}
+if(phase==="feedback"){var btn=document.getElementById("pq-next");if(btn){btn.addEventListener("click",nextRound);btn.scrollIntoView({behavior:"smooth",block:"center"})}}}
 function startGame(){roundCities=shuffle(CITIES).slice(0,ROUNDS);roundNum=0;totalScore=0;results=[];showBD=false;phase="playing";render()}
 function onMapClick(e){if(phase!=="playing")return;var el=document.getElementById("pq-map");var rect=el.getBoundingClientRect();guessX=Math.round((e.clientX-rect.left)*(700/rect.width));guessY=Math.round((e.clientY-rect.top)*(440/rect.height));var c=roundCities[roundNum];var px=dst(guessX,guessY,c.x,c.y);var mi=Math.round(px*PX_TO_MILES);var pts=calcPts(px);totalScore+=pts;results.push({city:c.name,miles:mi,pts:pts});phase="feedback";render()}
 function nextRound(){if(roundNum+1>=ROUNDS){phase="results"}else{roundNum++;phase="playing"}render()}
